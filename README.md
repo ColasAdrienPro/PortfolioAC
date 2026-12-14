@@ -12,11 +12,11 @@ Le contenu du dossier racine doit être publié sur GitHub Pages. Conserver les 
 
 ## Projets présentés
 
-- **Morpion & Puissance 4** : copie statique de [TdMorpion](https://github.com/ColasAdrienPro/TdMorpion), hébergée dans `demos/morpion/`. Le HTML et une feuille de style complémentaire adaptent la présentation aux petits écrans et ajoutent un retour au portfolio. La logique JavaScript provient du dépôt d’origine.
+- **Morpion & Puissance 4** : démonstration adaptée de [TdMorpion](https://github.com/ColasAdrienPro/TdMorpion), hébergée dans `demos/morpion/`. La version du portfolio corrige la chute des jetons au Puissance 4, la gestion des tours, des victoires et des matchs nuls. Les cases sont des boutons utilisables au clavier ; une partie peut être relancée sans recharger la page.
 - **RecipeI7** : application React de recherche de recettes, de planning des repas et de liste de courses. [Démo en ligne](https://colasadrienpro.github.io/RecipeI7/) et [code](https://github.com/ColasAdrienPro/RecipeI7). Elle s’ouvre dans un nouvel onglet pour disposer de toute la largeur de l’écran et de la sauvegarde dans le navigateur.
 - **Ri7 Learn** : [démo existante](https://colasadrienpro.github.io/Projetri71/) et [code](https://github.com/ColasAdrienPro/Projetri71).
 
-Les aperçus de Morpion et de Ri7 Learn sont chargés à la demande dans une fenêtre modale. Leur fermeture retire la source de l’iframe. RecipeI7 s’ouvre directement dans un nouvel onglet. Chaque projet reste accessible par un lien direct sans JavaScript.
+Les aperçus de Morpion et de Ri7 Learn sont chargés à la demande dans une fenêtre modale. Leur fermeture retire la source de l’iframe. La touche Échap fonctionne aussi depuis les démonstrations de même origine, comme sur le site publié. RecipeI7 s’ouvre directement dans un nouvel onglet. Chaque projet reste accessible par un lien direct sans JavaScript.
 
 ## Contact et contenus
 
@@ -34,7 +34,7 @@ Avec JavaScript, le formulaire envoie une requête POST contenant les champs et 
 
 Sans JavaScript et une fois l’URL configurée, l’action HTML native transmet le formulaire à Formspree, qui gère la page de confirmation. Le champ anti-spam `_gotcha` est masqué aux visiteurs et aux technologies d’assistance.
 
-Les contrôles automatisés de l’intégration utilisent des réponses Formspree simulées : ils n’envoient aucun email réel.
+Les contrôles automatisés de l’intégration utilisent des réponses Formspree simulées : ils n’envoient aucun email réel. Une confirmation n’est affichée que si Formspree renvoie une réponse JSON positive (`ok: true`) ; une réponse inattendue conserve le contenu du formulaire.
 
 Les compétences renvoient à des exemples de code, y compris les projets serveur qui ne sont pas présentés comme des démonstrations.
 

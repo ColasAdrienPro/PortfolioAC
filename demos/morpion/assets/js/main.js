@@ -1,203 +1,195 @@
-const gamecontainer = document.querySelector("#game-container")
-const btnjcj = document.querySelector("#btn-jcj")
-const btnjco = document.querySelector("#btn-jco")
-const btnjcjfour = document.querySelector("#btn-jcj-four")
-const btnjcofour = document.querySelector("#btn-jco-four")
-let autobot = false
-let gridmorpion = [
-    ["", "", ""],
-    ["", "", ""],
-    ["", "", ""],
-]
-let click = 0
-let firstend = false
-let pfour = false
+const gameContainer = document.querySelector("#game-container");
+document.body.classList.toggle("is-embedded", window.self !== window.top);
+const initialMenu = gameContainer.innerHTML;
+let board = [];
+let currentPlayer = "X";
+let againstComputer = false;
+let connectFour = false;
+let finished = false;
+let status;
+let grid;
 
-function randomize(min, max) {
-    return Math.round(Math.random() * (max - min) + min)
+const modes = {
+  "btn-jcj": [false, false],
+  "btn-jco": [false, true],
+  "btn-jcj-four": [true, false],
+  "btn-jco-four": [true, true],
+};
+
+gameContainer.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (modes[button.id]) startGame(...modes[button.id]);
+  if (button.dataset.action === "restart")
+    startGame(connectFour, againstComputer);
+  if (button.dataset.action === "menu") {
+    gameContainer.innerHTML = initialMenu;
+    gameContainer.querySelector("button").focus();
+  }
+});
+
+function startGame(isConnectFour, isComputer) {
+  connectFour = isConnectFour;
+  againstComputer = isComputer;
+  finished = false;
+  currentPlayer = "X";
+  board = Array.from({ length: connectFour ? 6 : 3 }, () =>
+    Array(connectFour ? 7 : 3).fill(""),
+  );
+
+  status = document.createElement("p");
+  status.className = "game-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "true");
+  grid = document.createElement("div");
+  grid.className = "game-board";
+  grid.setAttribute("role", "group");
+  grid.setAttribute(
+    "aria-label",
+    connectFour ? "Grille de Puissance 4" : "Grille de morpion",
+  );
+
+  const controls = document.createElement("div");
+  controls.className = "game-controls";
+  for (const [action, label] of [
+    ["restart", "Recommencer"],
+    ["menu", "Changer de jeu"],
+  ]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.dataset.action = action;
+    button.textContent = label;
+    controls.appendChild(button);
+  }
+  gameContainer.replaceChildren(status, grid, controls);
+  renderBoard();
+  updateTurn();
+  grid.querySelector("button:not(:disabled)")?.focus({ preventScroll: true });
 }
 
-btnjcj.addEventListener("click", () => {
-    displaygrid()
-})
-
-btnjco.addEventListener("click", () => {
-    autobot = true
-    displaygrid()
-})
-
-btnjcjfour.addEventListener("click", () => {
-    pfour = true
-    gridmorpion = [
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""]
-    ]
-    displaygrid()
-})
-
-btnjcofour.addEventListener("click", () => {
-    pfour = true
-    autobot = true
-    gridmorpion = [
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""],
-        ["", "", "", "", "", "", ""]
-    ]
-    displaygrid()
-})
-
-function displaygrid() {
-    gamecontainer.innerHTML = ""
-    gridmorpion.forEach((row, i) => {
-        const rowcontainer = document.createElement("div")
-        rowcontainer.classList.add("row")
-        gamecontainer.appendChild(rowcontainer)
-        row.forEach((cell, j) => {
-            const cellcontainer = document.createElement("div")
-            cellcontainer.classList.add("cell")
-            switch (cell) {
-                case "X":
-                    cellcontainer.textContent = "X"
-                    break;
-                case "O":
-                    cellcontainer.textContent = "O"
-                    break
-                default:
-                    break;
-            }
-            rowcontainer.appendChild(cellcontainer)
-            cellcontainer.addEventListener("click", () => {
-                morpionorder(cellcontainer, i, j)
-                if (pfour == true) {
-                    puissancend()
-                    if (click >= 42 & firstend == false) {
-                        endmenu("aucun")
-                        return
-                    }
-                } else {
-                    endgame()
-                    if (click >= 9 && firstend == false) {
-                        endmenu("aucun")
-                        return
-                    }
-                }
-            })
-        })
-    })
+function availableRow(column) {
+  for (let row = board.length - 1; row >= 0; row--) {
+    if (!board[row][column]) return row;
+  }
+  return -1;
 }
 
-function morpionorder(cellcontainer, i, j) {
-    if (cellcontainer.innerHTML == "") {
-        click++
+function legalMoves() {
+  const moves = [];
+  if (connectFour) {
+    for (let column = 0; column < board[0].length; column++) {
+      const row = availableRow(column);
+      if (row !== -1) moves.push({ row, column });
     }
-    if (click % 2 == 0 && cellcontainer.innerHTML == "" && autobot == false) {
-        gridmorpion[i][j] = "O"
-    } else if (cellcontainer.innerHTML == "") {
-
-        gridmorpion[i][j] = "X"
-    }
-    displaygrid()
-    if (autobot == true && cellcontainer.innerHTML == "") {
-        click++
-        bot(cellcontainer)
-    }
+  } else {
+    board.forEach((row, rowIndex) =>
+      row.forEach((cell, column) => {
+        if (!cell) moves.push({ row: rowIndex, column });
+      }),
+    );
+  }
+  return moves;
 }
 
-function endgame() {
-    for (let i = 0; i < gridmorpion.length; i++) {
-        if (gridmorpion[i][0] != "" && gridmorpion[i][0] == gridmorpion[i][1] && gridmorpion[i][1] == gridmorpion[i][2]) {
-            endmenu(gridmorpion[i][0])
-            firstend = true
-
-        } else if (gridmorpion[0][i] != "" && gridmorpion[0][i] == gridmorpion[1][i] && gridmorpion[1][i] == gridmorpion[2][i]) {
-            endmenu(gridmorpion[0][i])
-            firstend = true
-        }
-    }
-    if (gridmorpion[0][0] != "" && gridmorpion[0][0] == gridmorpion[1][1] && gridmorpion[1][1] == gridmorpion[2][2]) {
-        endmenu(gridmorpion[0][0])
-        firstend = true
-    } else if (gridmorpion[2][0] != "" && gridmorpion[2][0] == gridmorpion[1][1] && gridmorpion[1][1] == gridmorpion[0][2]) {
-        endmenu(gridmorpion[2][0])
-        firstend = true
-    }
+function renderBoard() {
+  grid.replaceChildren();
+  board.forEach((row, rowIndex) => {
+    const rowElement = document.createElement("div");
+    rowElement.className = "row";
+    row.forEach((symbol, column) => {
+      const cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cell";
+      cell.textContent = symbol;
+      cell.dataset.symbol = symbol;
+      cell.setAttribute(
+        "aria-label",
+        "Ligne " +
+          (rowIndex + 1) +
+          ", colonne " +
+          (column + 1) +
+          " : " +
+          (symbol || "vide"),
+      );
+      cell.disabled =
+        finished ||
+        (connectFour ? availableRow(column) === -1 : Boolean(symbol));
+      cell.addEventListener("click", () => playTurn(rowIndex, column));
+      rowElement.appendChild(cell);
+    });
+    grid.appendChild(rowElement);
+  });
 }
 
-function endmenu(symbol) {
-    gamecontainer.innerHTML = ""
-    const endscreen = document.createElement("div")
-    endscreen.classList.add("menu")
-    gamecontainer.appendChild(endscreen)
-    const endtitle = document.createElement("h2")
-    endscreen.appendChild(endtitle)
-    endtitle.textContent = "Bien Jouée le Gagnant est " + symbol
-    if (symbol == "aucun") {
-        endtitle.textContent = "Match Nul"
+function hasWon(row, column) {
+  const symbol = board[row][column];
+  const target = connectFour ? 4 : 3;
+  return [
+    [0, 1],
+    [1, 0],
+    [1, 1],
+    [1, -1],
+  ].some(([deltaRow, deltaColumn]) => {
+    let count = 1;
+    for (const direction of [-1, 1]) {
+      let nextRow = row + deltaRow * direction;
+      let nextColumn = column + deltaColumn * direction;
+      while (board[nextRow]?.[nextColumn] === symbol) {
+        count++;
+        nextRow += deltaRow * direction;
+        nextColumn += deltaColumn * direction;
+      }
     }
-    const restartbtn = document.createElement("button")
-    restartbtn.classList.add("btn")
-    restartbtn.textContent = "Recommencer"
-    endscreen.appendChild(restartbtn)
-    restartbtn.addEventListener("click", () => {
-        location.reload(true)
-    })
+    return count >= target;
+  });
 }
 
-function bot(cellcontainer) {
-    if (click <= 8 && pfour == false) {
-        let randomnbr = randomize(0, gridmorpion.length - 1)
-        let randomnbr2 = randomize(0, gridmorpion.length - 1)
-        while (gridmorpion[randomnbr][randomnbr2] != "") {
-            randomnbr = randomize(0, gridmorpion.length - 1)
-            randomnbr2 = randomize(0, gridmorpion.length - 1)
-        }
-        if (gridmorpion[randomnbr][randomnbr2] == "") {
-            gridmorpion[randomnbr][randomnbr2] = "O"
-            cellcontainer.innerHTML = "O"
-        }
-        displaygrid()
-    } else if (click <= 41 && pfour == true) {
-        let randomnbr = randomize(0, gridmorpion.length - 1)
-        let randomnbr2 = randomize(0, gridmorpion.length - 1)
-        while (gridmorpion[randomnbr][randomnbr2] != "") {
-            randomnbr = randomize(0, gridmorpion.length - 1)
-            randomnbr2 = randomize(0, gridmorpion.length - 1)
-        }
-        if (gridmorpion[randomnbr][randomnbr2] == "") {
-            gridmorpion[randomnbr][randomnbr2] = "O"
-            cellcontainer.innerHTML = "O"
-        }
-        displaygrid()
-    }
+function makeMove(row, column) {
+  board[row][column] = currentPlayer;
+  if (hasWon(row, column)) {
+    finished = true;
+    status.textContent = againstComputer
+      ? currentPlayer === "X"
+        ? "Vous avez gagné !"
+        : "L’ordinateur a gagné."
+      : "Le joueur " + currentPlayer + " a gagné !";
+  } else if (legalMoves().length === 0) {
+    finished = true;
+    status.textContent = "Match nul !";
+  } else {
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+  }
+  renderBoard();
+  return finished;
 }
 
+function updateTurn() {
+  if (finished) return;
+  status.textContent = againstComputer
+    ? "À vous de jouer (X)."
+    : "Au tour du joueur " + currentPlayer + ".";
+  if (connectFour)
+    status.textContent += " Choisissez une colonne : le jeton tombe en bas.";
+}
 
-function puissancend() {
-    for (let i = 0; i < gridmorpion.length; i++) {
-        for (let j = 0; j < gridmorpion[i].length; j++) {
-            if (gridmorpion[i][j + 3] && gridmorpion[i][j] != "" && gridmorpion[i][j] == gridmorpion[i][j + 1] && gridmorpion[i][j + 1] == gridmorpion[i][j + 2] && gridmorpion[i][j + 2] == gridmorpion[i][j + 3]) {
-                endmenu(gridmorpion[i][j])
-                firstend = true
-            }
-            if (gridmorpion[i + 3] && gridmorpion[i + 3][j] && gridmorpion[i][j] != "" && gridmorpion[i][j] == gridmorpion[i + 1][j] && gridmorpion[i + 1][j] == gridmorpion[i + 2][j] && gridmorpion[i + 2][j] == gridmorpion[i + 3][j]) {
-                endmenu(gridmorpion[i][j])
-                firstend = true
-            }
-            if (gridmorpion[i + 3] && gridmorpion[i + 3][j + 3] && gridmorpion[i][j] != "" && gridmorpion[i][j] == gridmorpion[i + 1][j + 1] && gridmorpion[i + 1][j + 1] == gridmorpion[i + 2][j + 2] && gridmorpion[i + 2][j + 2] == gridmorpion[i + 3][j + 3]) {
-                endmenu(gridmorpion[i][j])
-                firstend = true
-            }
-            if (gridmorpion[i - 3] && gridmorpion[i - 3][j + 3] && gridmorpion[i][j] != "" && gridmorpion[i][j] == gridmorpion[i - 1][j + 1] && gridmorpion[i - 1][j + 1] == gridmorpion[i - 2][j + 2] && gridmorpion[i - 2][j + 2] == gridmorpion[i - 3][j + 3]) {
-                endmenu(gridmorpion[i][j])
-                firstend = true
-            }
-        }
-    }
+function playTurn(selectedRow, column) {
+  if (finished || (againstComputer && currentPlayer !== "X")) return;
+  const row = connectFour ? availableRow(column) : selectedRow;
+  if (row === -1 || board[row][column]) return;
+
+  if (!makeMove(row, column) && againstComputer) {
+    const moves = legalMoves();
+    const move = moves[Math.floor(Math.random() * moves.length)];
+    if (move) makeMove(move.row, move.column);
+  }
+  updateTurn();
+  if (finished) {
+    gameContainer
+      .querySelector('[data-action="restart"]')
+      .focus({ preventScroll: true });
+  } else {
+    grid.querySelector("button:not(:disabled)")?.focus({ preventScroll: true });
+  }
 }

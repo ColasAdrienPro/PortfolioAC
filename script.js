@@ -41,6 +41,32 @@ if (preview && typeof preview.showModal === "function") {
   const title = preview.querySelector("#preview-title");
   const externalLink = preview.querySelector(".preview-external");
   let trigger = null;
+  let observedDocument = null;
+  let frameMonitor = null;
+
+  const closeOnEscape = (event) => {
+    if (event.key === "Escape" && preview.open) {
+      event.preventDefault();
+      preview.close();
+    }
+  };
+  const attachFrameKeyboard = () => {
+    if (!preview.open) return;
+    // The deployed demos share the portfolio's origin.
+    // A cross-origin demo can still be closed with the visible button.
+    try {
+      const frameDocument = frame.contentDocument;
+      if (frameDocument && frameDocument !== observedDocument) {
+        frameDocument.addEventListener("keydown", closeOnEscape);
+        observedDocument = frameDocument;
+      }
+    } catch {
+      // The browser keeps unrelated sites isolated.
+    }
+  };
+  frame.addEventListener("load", attachFrameKeyboard);
+  frame.addEventListener("pointerenter", attachFrameKeyboard);
+  window.addEventListener("blur", attachFrameKeyboard);
 
   document.querySelectorAll("[data-preview]").forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -60,6 +86,8 @@ if (preview && typeof preview.showModal === "function") {
       externalLink.href = link.href;
       frame.src = link.href;
       preview.showModal();
+      frameMonitor = window.setInterval(attachFrameKeyboard, 100);
+      attachFrameKeyboard();
       document.body.classList.add("preview-open");
     });
   });
@@ -71,6 +99,9 @@ if (preview && typeof preview.showModal === "function") {
     if (event.target === preview) preview.close();
   });
   preview.addEventListener("close", () => {
+    window.clearInterval(frameMonitor);
+    frameMonitor = null;
+    observedDocument = null;
     frame.removeAttribute("src");
     document.body.classList.remove("preview-open");
     trigger?.focus({ preventScroll: true });
@@ -170,7 +201,7 @@ if (contactForm) {
       });
       const result = await response.json().catch(() => null);
 
-      if (response.ok && result?.ok !== false && !result?.errors?.length) {
+      if (response.ok && result?.ok === true && !result?.errors?.length) {
         contactForm.reset();
         showStatus(
           "Merci ! Votre message a bien été transmis. Je vous répondrai par email.",
