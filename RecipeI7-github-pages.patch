@@ -1,0 +1,85 @@
+diff --git a/src/components/CategoryFilter.jsx b/src/components/CategoryFilter.jsx
+index 719f1fa..7bebd68 100644
+--- a/src/components/CategoryFilter.jsx
++++ b/src/components/CategoryFilter.jsx
+@@ -1,5 +1,5 @@
+ import { useQuery } from '@tanstack/react-query'
+-import { categoriesQuery } from '../queries/mealquery'
++import { categoriesQuery } from '../queries/mealQuery'
+ 
+ export default function CategoryFilter({ selected, onSelect }) {
+   const { data: categories, isPending, isError } = useQuery(categoriesQuery())
+diff --git a/src/components/RecipeList.jsx b/src/components/RecipeList.jsx
+index 9f32625..48d4fc2 100644
+--- a/src/components/RecipeList.jsx
++++ b/src/components/RecipeList.jsx
+@@ -1,6 +1,6 @@
+ import { useQuery } from '@tanstack/react-query'
+ import { Link } from 'react-router'
+-import { mealsByCategoryQuery, searchQuery } from '../queries/mealquery'
++import { mealsByCategoryQuery, searchQuery } from '../queries/mealQuery'
+ 
+ export default function RecipeList({ category, search = '', onPlan }) {
+   const query = search.trim() ? searchQuery(search) : mealsByCategoryQuery(category)
+diff --git a/src/hooks/usePlanningForm.js b/src/hooks/usePlanningForm.js
+index d980d12..236f5fc 100644
+--- a/src/hooks/usePlanningForm.js
++++ b/src/hooks/usePlanningForm.js
+@@ -1,5 +1,5 @@
+ import { useQuery } from '@tanstack/react-query'
+-import { recipeQuery } from '../queries/mealquery'
++import { recipeQuery } from '../queries/mealQuery'
+ import { selectAddPlannedRecipe } from '../store/plannedRecipeSlice'
+ import { usePlannedRecipeStore } from '../store/usePlannedRecipeStore'
+ import { getRecipeIngredients } from '../utils/recipeIngredients'
+diff --git a/src/main.jsx b/src/main.jsx
+index 03f49fc..3432300 100644
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -1,9 +1,9 @@
+ import { StrictMode } from "react";
+ import { createRoot } from "react-dom/client";
+-import { BrowserRouter } from "react-router";
++import { HashRouter } from "react-router";
+ import "./index.css";
+ import App from "./App.jsx";
+-import { queryClient } from "./queries/queryclient.js";
++import { queryClient } from "./queries/queryClient.js";
+ import { QueryClientProvider } from "@tanstack/react-query";
+ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+ 
+@@ -11,9 +11,9 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+ createRoot(document.getElementById("root")).render(
+   <StrictMode>
+     <QueryClientProvider client={queryClient}>
+-      <BrowserRouter>
++      <HashRouter>
+         <App />
+-      </BrowserRouter>
++      </HashRouter>
+       <ReactQueryDevtools initialIsOpen={false} />
+     </QueryClientProvider>
+   </StrictMode>,
+diff --git a/src/pages/Recipe.jsx b/src/pages/Recipe.jsx
+index 33fcedb..4a1df6c 100644
+--- a/src/pages/Recipe.jsx
++++ b/src/pages/Recipe.jsx
+@@ -1,6 +1,6 @@
+ import { useQuery } from '@tanstack/react-query'
+ import { Link, useParams } from 'react-router'
+-import { recipeQuery } from '../queries/mealquery'
++import { recipeQuery } from '../queries/mealQuery'
+ import { getRecipeIngredients } from '../utils/recipeIngredients'
+ 
+ export default function Recipe() {
+diff --git a/vite.config.js b/vite.config.js
+index a3a6628..119519d 100644
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -4,5 +4,6 @@ import { defineConfig } from 'vite'
+ 
+ // https://vite.dev/config/
+ export default defineConfig({
++  base: '/RecipeI7/',
+   plugins: [react(), tailwindcss()],
+ })

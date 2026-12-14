@@ -3,12 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio | Colas Adrien</title>
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234180ff'/%3E%3Cstop offset='100%25' stop-color='%232f73ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Manrope, Arial, sans-serif' font-size='24' font-weight='800' fill='white'%3EAC%3C/text%3E%3C/svg%3E"
+    <meta name="theme-color" content="#0d1529" />
+    <title>Adrien Colas — Développeur web junior à Gémenos</title>
+    <meta
+      name="description"
+      content="Découvrez les projets d’Adrien Colas, développeur web junior à Gémenos : sites web, jeux JavaScript et applications. Testez ses réalisations directement dans votre navigateur."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Adrien Colas — Développeur web junior" />
+    <meta
+      property="og:description"
+      content="Des idées au navigateur. Découvrez mon parcours, mes compétences et mes projets à essayer en ligne."
+    />
+    <meta
+      property="og:url"
+      content="https://colasadrienpro.github.io/PortfolioAC/"
+    />
+    <meta
+      property="og:image"
+      content="https://colasadrienpro.github.io/PortfolioAC/assets/social-preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Portfolio d’Adrien Colas, développeur web junior à Gémenos"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="canonical"
+      href="https://colasadrienpro.github.io/PortfolioAC/"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,436 +43,679 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
     <header class="site-header">
       <div class="container nav">
-        <a href="#home" class="brand">
-          <span class="brand-mark">A</span>
-          <span class="brand-name">Colas Adrien</span>
+        <a href="#home" class="brand" aria-label="Adrien Colas, accueil">
+          <span class="brand-mark" aria-hidden="true">AC<span>.</span></span>
+          <span>Adrien Colas</span>
         </a>
-
         <button
           class="menu-toggle"
           type="button"
           aria-expanded="false"
           aria-controls="mobile-menu"
           aria-label="Ouvrir le menu"
+          hidden
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
-
-        <nav class="menu" aria-label="Navigation principale">
-          <a href="#home">Accueil</a>
-          <a href="#skills">Compétences</a>
+        <nav class="menu" id="mobile-menu" aria-label="Navigation principale">
           <a href="#projects">Projets</a>
+          <a href="#skills">Compétences</a>
+          <a href="#about">À propos</a>
           <a href="#contact">Contact</a>
         </nav>
-
-        <a href="#contact" class="button button-primary button-small"
-          >Hire Me</a
+        <a
+          href="#contact"
+          class="button button-small button-secondary nav-contact"
+          >Discutons <span aria-hidden="true">↗</span></a
         >
       </div>
     </header>
 
-    <main>
-      <section class="hero section" id="home">
+    <main id="main" tabindex="-1">
+      <section class="hero section" id="home" aria-labelledby="hero-title">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <div class="pill pill-outline">
-              <span class="dot"></span>
-              Disponible pour des missions
-            </div>
-
-            <h1>Bonjour, je suis<br />Adrien Colas.</h1>
-            <p class="hero-role">Développeur Web et Web Mobile Junior</p>
-            <p class="hero-text">
-              Je conçois et développe des expériences web modernes, performantes
-              et accessibles avec les dernières technologies.
+            <p class="availability">
+              <span class="dot" aria-hidden="true"></span> Disponible pour de
+              nouvelles opportunités
             </p>
-
+            <p class="eyebrow hero-eyebrow">BONJOUR, MOI C’EST ADRIEN COLAS</p>
+            <h1 id="hero-title">
+              Des idées.<br />Du code.<br /><span>À vous de jouer.</span>
+            </h1>
+            <p class="hero-role">Développeur web &amp; web mobile junior</p>
+            <p class="hero-text">
+              Basé à Gémenos, je développe des sites et des applications web.
+              Ici, je vous invite à explorer mon travail et à tester mes projets
+              directement dans votre navigateur.
+            </p>
             <div class="hero-actions">
               <a href="#projects" class="button button-primary"
-                >Voir mes projets</a
+                >Découvrir mes projets <span aria-hidden="true">↓</span></a
               >
               <a href="#contact" class="button button-secondary"
                 >Me contacter</a
               >
             </div>
-
-            <div class="stats">
-              <div class="stat">
-                <strong>5+</strong>
-                <span>Mois d'expérience</span>
-              </div>
-              <div class="stat">
-                <strong>5+</strong>
-                <span>Projets réalisés</span>
-              </div>
-              <div class="stat">
-                <strong>2+</strong>
-                <span>Clients satisfaits</span>
-              </div>
+            <div class="hero-note">
+              <span aria-hidden="true">&lt;/&gt;</span> HTML, CSS, JavaScript…
+              et l’envie d’aller plus loin.
             </div>
           </div>
-
-          <aside class="profile-card">
-            <div class="avatar">AC</div>
-            <h2>Adrien Colas</h2>
-            <p>Full Stack Developer Junior</p>
-            <div class="tag-row">
-              <span class="tag">Html</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag tag-accent">PHP</span>
+          <aside class="profile-card" aria-label="Mon profil en quelques mots">
+            <div class="profile-topline">
+              <span>LE DÉVELOPPEUR DERRIÈRE L’ÉCRAN</span
+              ><span class="profile-dots" aria-hidden="true">● ● ●</span>
             </div>
-            <div class="social-row">
+            <div class="profile-main">
+              <div class="avatar" aria-hidden="true">AC<span>.</span></div>
+              <h2>Adrien Colas</h2>
+              <p>Développeur web junior</p>
+              <p class="profile-location">
+                <span aria-hidden="true">⌖</span> Gémenos, France
+              </p>
+            </div>
+            <div class="profile-stack">
+              <span class="eyebrow">MES TERRAINS DE JEU</span>
+              <div class="tag-row">
+                <span class="tag">JavaScript</span><span class="tag">React</span
+                ><span class="tag tag-accent">Node.js</span
+                ><span class="tag tag-accent">PHP</span>
+              </div>
+            </div>
+            <div class="profile-links">
               <a
                 href="https://github.com/ColasAdrienPro"
-                aria-label="GitHub"
                 target="_blank"
                 rel="noopener noreferrer"
+                >GitHub <span aria-hidden="true">↗</span></a
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 2C6.48 2 2 6.58 2 12.22c0 4.51 2.87 8.34 6.84 9.69.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.09 0-1.13.39-2.06 1.03-2.79-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.07A9.3 9.3 0 0 1 12 6.85c.85 0 1.71.12 2.51.35 1.9-1.35 2.74-1.07 2.74-1.07.55 1.42.2 2.47.1 2.73.64.73 1.03 1.66 1.03 2.79 0 3.96-2.33 4.82-4.56 5.08.36.32.68.95.68 1.92 0 1.39-.01 2.51-.01 2.85 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.22C22 6.58 17.52 2 12 2Z"
-                  />
-                </svg>
-              </a>
               <a
                 href="https://www.linkedin.com/in/adrien-colas-062aab406/"
-                aria-label="LinkedIn"
                 target="_blank"
                 rel="noopener noreferrer"
+                >LinkedIn <span aria-hidden="true">↗</span></a
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M6.94 8.5A1.56 1.56 0 1 1 6.93 5.4a1.56 1.56 0 0 1 .01 3.1ZM5.6 9.75h2.67V18H5.6V9.75Zm4.34 0h2.56v1.13h.04c.36-.68 1.22-1.4 2.51-1.4 2.68 0 3.17 1.79 3.17 4.11V18h-2.67v-3.9c0-.93-.02-2.13-1.28-2.13-1.29 0-1.49 1.03-1.49 2.06V18H9.94V9.75Z"
-                  />
-                </svg>
-              </a>
             </div>
           </aside>
         </div>
       </section>
 
-      <section class="section" id="skills">
-        <div class="container">
-          <div class="section-heading center">
-            <span class="pill pill-solid">COMPÉTENCES</span>
-            <h2>Mon Stack Technique</h2>
-          </div>
-
-          <div class="skills-grid">
-            <article class="skill-card">
-              <div class="skill-head">
-                <div class="skill-title-wrap">
-                  <span class="skill-icon blue">
-                    <img
-                      src="assets/tv-a-ecran-plat.png"
-                      alt=""
-                      aria-hidden="true"
-                      class="skill-icon-image skill-icon-image-blue"
-                    />
-                  </span>
-                  <h3>Frontend</h3>
-                </div>
-                <span>3 skills</span>
-              </div>
-              <ul class="skill-list">
-                <li><span>Html</span><strong>89%</strong></li>
-                <li><span>JavaScript</span><strong>68%</strong></li>
-                <li><span>CSS</span><strong>46%</strong></li>
-              </ul>
-            </article>
-
-            <article class="skill-card highlighted">
-              <div class="skill-head">
-                <div class="skill-title-wrap">
-                  <span class="skill-icon orange">
-                    <img
-                      src="assets/serveur.png"
-                      alt=""
-                      aria-hidden="true"
-                      class="skill-icon-image skill-icon-image-orange"
-                    />
-                  </span>
-                  <h3>Backend</h3>
-                </div>
-                <span>2 skills</span>
-              </div>
-              <ul class="skill-list">
-                <li><span>PHP</span><strong>79%</strong></li>
-                <li><span>MySQL</span><strong>56%</strong></li>
-              </ul>
-            </article>
-
-            <article class="skill-card">
-              <div class="skill-head">
-                <div class="skill-title-wrap">
-                  <span class="skill-icon blue">
-                    <img
-                      src="assets/cle.png"
-                      alt=""
-                      aria-hidden="true"
-                      class="skill-icon-image skill-icon-image-blue"
-                    />
-                  </span>
-                  <h3>Outils &amp; DevOps</h3>
-                </div>
-                <span>2 skills</span>
-              </div>
-              <ul class="skill-list">
-                <li><span>Git / GitHub</span><strong>55%</strong></li>
-                <li><span>Figma</span><strong>45%</strong></li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="projects">
+      <section
+        class="section projects-section"
+        id="projects"
+        aria-labelledby="projects-title"
+      >
         <div class="container">
           <div class="section-heading section-heading-split">
             <div>
-              <span class="pill pill-blue">PROJETS</span>
-              <h2>Mes Réalisations</h2>
+              <p class="eyebrow">01 / DU CODE QUI PREND VIE</p>
+              <h2 id="projects-title">
+                À découvrir.<br /><span>Et surtout, à essayer.</span>
+              </h2>
             </div>
-            <a href="#" class="button button-ghost">Voir tous les projets</a>
+            <p>
+              Trois projets, trois façons d’explorer mon travail. Lancez une
+              démo et faites-vous votre propre idée.
+            </p>
           </div>
 
+          <article class="project-card project-featured" id="project-morpion">
+            <a
+              class="project-visual featured-visual"
+              href="demos/morpion/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Jouer à Morpion et Puissance 4 dans un nouvel onglet"
+            >
+              <img
+                src="assets/morpion.webp"
+                alt="Une partie de Morpion, avec les symboles X et O sur une grille de jeu"
+                class="project-cover-image"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="visual-label"
+                >À VOUS DE JOUER <span aria-hidden="true">↗</span></span
+              >
+            </a>
+            <div class="project-body">
+              <div class="project-topline">
+                <span class="project-category">JEU INTERACTIF</span
+                ><span class="project-number">01</span>
+              </div>
+              <h3>Morpion &amp; <br />Puissance 4</h3>
+              <p>
+                Deux jeux de grille réunis dans une même interface. Choisissez
+                votre jeu et affrontez un ami ou l’ordinateur.
+              </p>
+              <div class="tag-row">
+                <span class="tag">HTML</span><span class="tag">CSS</span
+                ><span class="tag">JavaScript</span>
+              </div>
+              <ul class="project-features">
+                <li>Deux jeux et deux modes de jeu</li>
+                <li>Détection des alignements et des matchs nuls</li>
+                <li>Nouvelle partie en un clic</li>
+              </ul>
+              <details class="project-details">
+                <summary>Ce que j’ai travaillé</summary>
+                <p>
+                  La représentation d’une grille en JavaScript, l’alternance des
+                  tours et la vérification des combinaisons gagnantes. Un
+                  exercice de logique qui se voit immédiatement à l’écran.
+                </p>
+              </details>
+              <div class="project-actions">
+                <a
+                  class="button button-primary"
+                  href="demos/morpion/"
+                  data-preview
+                  data-project="Morpion &amp; Puissance 4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Jouer ici <span aria-hidden="true">↗</span></a
+                >
+                <a
+                  class="source-link"
+                  href="https://github.com/ColasAdrienPro/TdMorpion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code source <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </div>
+          </article>
+
           <div class="projects-grid">
-            <article class="project-card">
-              <div class="project-visual project-visual-image">
+            <article class="project-card" id="project-recipe">
+              <a
+                class="project-visual"
+                href="https://colasadrienpro.github.io/RecipeI7/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explorer RecipeI7 dans un nouvel onglet"
+              >
                 <img
-                  src="assets/site-vitrine.png"
-                  alt="Aperçu du site vitrine de présentation du métier de développeur web"
+                  src="assets/recipei7.webp"
+                  alt="L’interface de RecipeI7 avec sa recherche de recettes, ses catégories et ses fiches illustrées"
                   class="project-cover-image"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
                 />
-              </div>
+                <span class="visual-label"
+                  >DÉCOUVREZ L’APPLICATION
+                  <span aria-hidden="true">↗</span></span
+                >
+              </a>
               <div class="project-body">
+                <div class="project-topline">
+                  <span class="project-category">APPLICATION WEB</span
+                  ><span class="project-number">02</span>
+                </div>
+                <h3>RecipeI7</h3>
+                <p>
+                  Recherchez des recettes, organisez vos repas dans un planning
+                  et retrouvez les ingrédients dans une liste de courses.
+                </p>
+                <div class="tag-row">
+                  <span class="tag">React</span
+                  ><span class="tag">Tailwind CSS</span
+                  ><span class="tag">API REST</span
+                  ><span class="tag">Zustand</span>
+                </div>
+                <ul class="project-features">
+                  <li>Recherche et filtres par catégorie</li>
+                  <li>Planning des repas et liste de courses</li>
+                  <li>Sauvegarde dans le navigateur</li>
+                </ul>
+                <details class="project-details">
+                  <summary>Ce que j’ai travaillé</summary>
+                  <p>
+                    Les composants React, la navigation et les appels à une API
+                    de recettes avec TanStack Query. La gestion d’état avec
+                    Zustand relie le planning aux ingrédients de la liste de
+                    courses et conserve les données après rechargement.
+                  </p>
+                </details>
+                <div class="project-actions">
+                  <a
+                    class="button button-primary"
+                    href="https://colasadrienpro.github.io/RecipeI7/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Explorer l’application <span aria-hidden="true">↗</span></a
+                  >
+                  <a
+                    class="source-link"
+                    href="https://github.com/ColasAdrienPro/RecipeI7"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Code source <span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card" id="project-ri7">
+              <a
+                class="project-visual"
+                href="https://colasadrienpro.github.io/Projetri71/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explorer Ri7 Learn dans un nouvel onglet"
+              >
+                <img
+                  src="assets/site-vitrine.webp"
+                  alt="La page d’accueil de Ri7 Learn, un site consacré au métier de développeur web"
+                  class="project-cover-image"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="visual-label"
+                  >EXPLOREZ LE SITE <span aria-hidden="true">↗</span></span
+                >
+              </a>
+              <div class="project-body">
+                <div class="project-topline">
+                  <span class="project-category">SITE VITRINE</span
+                  ><span class="project-number">03</span>
+                </div>
                 <h3>Ri7 Learn</h3>
+                <p>
+                  Un site de découverte du métier de développeur web, avec des
+                  pages dédiées à HTML, CSS et JavaScript.
+                </p>
                 <div class="tag-row">
-                  <span class="tag">Html</span>
-                  <span class="tag">CSS</span>
+                  <span class="tag">HTML</span><span class="tag">CSS</span>
                 </div>
-                <h4>Site Vitrine</h4>
-                <p>Site vitrine de présentation du métier de développeur web</p>
+                <ul class="project-features">
+                  <li>Navigation entre plusieurs pages</li>
+                  <li>Présentation des technologies du web</li>
+                  <li>Menu adapté aux petits écrans</li>
+                </ul>
+                <details class="project-details">
+                  <summary>Ce que j’ai travaillé</summary>
+                  <p>
+                    Mes premières bases d’intégration : structurer le contenu en
+                    HTML, composer une mise en page en CSS et relier les pages
+                    pour créer un site cohérent.
+                  </p>
+                </details>
                 <div class="project-actions">
                   <a
+                    class="button button-primary"
                     href="https://colasadrienpro.github.io/Projetri71/"
-                    class="button button-primary button-small"
+                    data-preview
+                    data-project="Ri7 Learn"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Voir le projet</a
+                    >Explorer ici <span aria-hidden="true">↗</span></a
                   >
                   <a
+                    class="source-link"
                     href="https://github.com/ColasAdrienPro/Projetri71"
-                    class="button button-ghost button-small"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Code source</a
+                    >Code source <span aria-hidden="true">↗</span></a
                   >
                 </div>
               </div>
             </article>
-
-            <article class="project-card">
-              <div class="project-visual project-visual-image">
-                <img
-                  src="assets/click-the-donald.png"
-                  alt="Aperçu du jeu Click The Donald"
-                  class="project-cover-image"
-                />
-              </div>
-              <div class="project-body">
-                <h3>Click The Donald</h3>
-                <div class="tag-row">
-                  <span class="tag">Html</span>
-                  <span class="tag">Css</span>
-                  <span class="tag">JavaScript</span>
-                </div>
-                <h4>Mini-Jeux</h4>
-                <p>
-                  Mini-Jeux de clic où vous devez cliquer sur une image de clown
-                  qui se déplace, plusieurs difficultés disponibles facile,
-                  normale et difficile
-                </p>
-                <div class="project-actions">
-                  <a
-                    href="https://colasadrienpro.github.io/TDclicktheclown/"
-                    class="button button-primary button-small"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Voir le projet</a
-                  >
-                  <a
-                    href="https://github.com/ColasAdrienPro/TDclicktheclown"
-                    class="button button-ghost button-small"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Code source</a
-                  >
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="project-visual project-visual-image">
-                <img
-                  src="assets/group-de-degen.png"
-                  alt="Aperçu du réseau social GroupDegen"
-                  class="project-cover-image"
-                />
-              </div>
-              <div class="project-body">
-                <h3>Group de Degen</h3>
-                <div class="tag-row">
-                  <span class="tag">Html</span>
-                  <span class="tag">PHP</span>
-                  <span class="tag tag-accent">MySQL</span>
-                </div>
-                <h4>Réseau social</h4>
-                <p>
-                  Réseau social en html, CSS et PHP avec base de données de
-                  MySQL "Mise en ligne A venir"
-                </p>
-                <div class="project-actions">
-                  <a href="#" class="button button-primary button-small"
-                    >Voir le projet</a
-                  >
-                  <a
-                    href="https://github.com/ColasAdrienPro/projetreseausocial"
-                    class="button button-ghost button-small"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Code source</a
-                  >
-                </div>
-              </div>
-            </article>
+          </div>
+          <div class="projects-footer">
+            <p>Envie de voir aussi mes autres travaux ?</p>
+            <a
+              class="source-link"
+              href="https://github.com/ColasAdrienPro?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tous mes dépôts GitHub <span aria-hidden="true">↗</span></a
+            >
           </div>
         </div>
       </section>
 
-      <section class="section contact-section" id="contact">
+      <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="container">
-          <div class="section-heading center">
-            <span class="pill pill-solid">CONTACT</span>
-            <h2>Travaillons Ensemble</h2>
+          <div class="section-heading">
+            <p class="eyebrow">02 / MA BOÎTE À OUTILS</p>
+            <h2 id="skills-title">
+              Des compétences,<br /><span>des projets pour les montrer.</span>
+            </h2>
             <p>
-              Disponible pour des missions freelance et des opportunités
-              full-time.
+              De l’interface à la base de données, voici les technologies que je
+              pratique dans mes projets.
             </p>
           </div>
+          <div class="skills-grid">
+            <article class="skill-card">
+              <div class="skill-icon" aria-hidden="true">&lt;/&gt;</div>
+              <h3>Interfaces web</h3>
+              <p>Construire les pages et leur donner vie dans le navigateur.</p>
+              <ul class="skill-list">
+                <li>
+                  <span>HTML &amp; CSS</span
+                  ><a href="#project-ri7">Ri7 Learn ↗</a>
+                </li>
+                <li>
+                  <span>JavaScript</span
+                  ><a href="#project-morpion">Morpion ↗</a>
+                </li>
+                <li>
+                  <span>React</span><a href="#project-recipe">RecipeI7 ↗</a>
+                </li>
+              </ul>
+            </article>
+            <article class="skill-card">
+              <div class="skill-icon skill-icon-orange" aria-hidden="true">
+                { }
+              </div>
+              <h3>Côté serveur</h3>
+              <p>
+                Relier les interfaces aux données et à la logique de
+                l’application.
+              </p>
+              <ul class="skill-list">
+                <li>
+                  <span>Node.js &amp; Express</span
+                  ><a
+                    href="https://github.com/ColasAdrienPro/Code-Projet-TAC"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >TAC ↗</a
+                  >
+                </li>
+                <li>
+                  <span>PHP &amp; MySQL</span
+                  ><a
+                    href="https://github.com/ColasAdrienPro/projetreseausocial"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Réseau social ↗</a
+                  >
+                </li>
+                <li>
+                  <span>Prisma</span
+                  ><a
+                    href="https://github.com/ColasAdrienPro/CyberDesk"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >CyberDesk ↗</a
+                  >
+                </li>
+              </ul>
+            </article>
+            <article class="skill-card">
+              <div class="skill-icon" aria-hidden="true">↗</div>
+              <h3>Outils &amp; pratique</h3>
+              <p>
+                Versionner mon travail, utiliser des API et partager mes
+                réalisations.
+              </p>
+              <ul class="skill-list">
+                <li>
+                  <span>Git &amp; GitHub</span
+                  ><a
+                    href="https://github.com/ColasAdrienPro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Mes dépôts ↗</a
+                  >
+                </li>
+                <li>
+                  <span>API REST</span
+                  ><a
+                    href="https://github.com/ColasAdrienPro/RecipeI7/tree/main/src/services"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >RecipeI7 ↗</a
+                  >
+                </li>
+                <li>
+                  <span>GitHub Pages</span><a href="#projects">Démos ↗</a>
+                </li>
+              </ul>
+            </article>
+          </div>
+          <p class="section-note">
+            Les liens des compétences côté serveur mènent au code sur GitHub.
+          </p>
+        </div>
+      </section>
 
+      <section
+        class="section about-section"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="container about-grid">
+          <div>
+            <p class="eyebrow">03 / DERRIÈRE LES PROJETS</p>
+            <h2 id="about-title">
+              J’apprends<br /><span>en construisant.</span>
+            </h2>
+          </div>
+          <div class="about-copy">
+            <p>
+              Je suis Adrien, développeur web junior basé à Gémenos. Mes projets
+              vont du site vitrine aux applications avec une base de données, en
+              passant par les jeux en JavaScript.
+            </p>
+            <p>
+              Ce portfolio suit cette progression : les bases avec HTML et CSS,
+              l’interactivité avec JavaScript, puis React, Node.js et PHP pour
+              développer des applications plus complètes.
+            </p>
+            <a
+              class="source-link"
+              href="https://github.com/ColasAdrienPro"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Suivre mes projets sur GitHub
+              <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section contact-section"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="container">
+          <div class="section-heading contact-heading">
+            <p class="eyebrow">04 / PRENONS CONTACT</p>
+            <h2 id="contact-title">Travaillons <span>ensemble.</span></h2>
+            <p>
+              Une mission, une opportunité ou une question sur mon travail ?
+              Écrivez-moi pour en discuter.
+            </p>
+          </div>
           <div class="contact-grid">
             <div class="contact-info">
               <div class="info-item">
-                <span class="info-icon blue">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Zm2 .5v.2l5.36 4.29a1 1 0 0 0 1.28 0L18 7.2V7H6Zm12 2.76-4.11 3.29a3 3 0 0 1-3.78 0L6 9.76V18h12V9.76Z"
-                    />
+                <span class="info-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="3" />
+                    <path d="m4 7 8 6 8-6" />
                   </svg>
                 </span>
                 <div>
-                  <small>Email</small>
-                  <strong>colasadrienpro@gmail.com</strong>
+                  <p class="info-label">Email</p>
+                  <span class="email-link">colasadrienpro@gmail.com</span>
                 </div>
               </div>
-
               <div class="info-item">
-                <span class="info-icon orange">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 21s6-5.33 6-11a6 6 0 1 0-12 0c0 5.67 6 11 6 11Zm0-8a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"
-                    />
+                <span class="info-icon info-icon-orange" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  >
+                    <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                    <circle cx="12" cy="10" r="2.5" />
                   </svg>
                 </span>
                 <div>
-                  <small>Localisation</small>
-                  <strong>Gémenos, France</strong>
+                  <p class="info-label">Localisation</p>
+                  <p class="info-value">Gémenos, France</p>
                 </div>
               </div>
-
               <div class="info-item">
-                <span class="info-icon blue">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 6a1 1 0 0 1 1 1v4.59l2.7 2.7a1 1 0 1 1-1.4 1.42l-3-3A1 1 0 0 1 11 12V7a1 1 0 0 1 1-1Zm0-4a10 10 0 1 1 0 20 10 10 0 0 1 0-20Z"
-                    />
+                <span class="info-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
                   </svg>
                 </span>
                 <div>
-                  <small>Disponibilité</small>
-                  <strong>Immédiate</strong>
+                  <p class="info-label">Disponibilité</p>
+                  <p class="info-value">Disponible pour échanger</p>
                 </div>
               </div>
-
-              <div class="social-row">
+              <div class="contact-socials">
                 <a
+                  class="source-link"
                   href="https://github.com/ColasAdrienPro"
-                  aria-label="GitHub"
                   target="_blank"
                   rel="noopener noreferrer"
+                  >GitHub <span aria-hidden="true">↗</span></a
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M12 2C6.48 2 2 6.58 2 12.22c0 4.51 2.87 8.34 6.84 9.69.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.09 0-1.13.39-2.06 1.03-2.79-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.07A9.3 9.3 0 0 1 12 6.85c.85 0 1.71.12 2.51.35 1.9-1.35 2.74-1.07 2.74-1.07.55 1.42.2 2.47.1 2.73.64.73 1.03 1.66 1.03 2.79 0 3.96-2.33 4.82-4.56 5.08.36.32.68.95.68 1.92 0 1.39-.01 2.51-.01 2.85 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.22C22 6.58 17.52 2 12 2Z"
-                    />
-                  </svg>
-                </a>
                 <a
+                  class="source-link"
                   href="https://www.linkedin.com/in/adrien-colas-062aab406/"
-                  aria-label="LinkedIn"
                   target="_blank"
                   rel="noopener noreferrer"
+                  >LinkedIn <span aria-hidden="true">↗</span></a
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M6.94 8.5A1.56 1.56 0 1 1 6.93 5.4a1.56 1.56 0 0 1 .01 3.1ZM5.6 9.75h2.67V18H5.6V9.75Zm4.34 0h2.56v1.13h.04c.36-.68 1.22-1.4 2.51-1.4 2.68 0 3.17 1.79 3.17 4.11V18h-2.67v-3.9c0-.93-.02-2.13-1.28-2.13-1.29 0-1.49 1.03-1.49 2.06V18H9.94V9.75Z"
-                    />
-                  </svg>
-                </a>
-                <a href="#" aria-label="Twitter">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M18.9 7.17c.01.18.01.36.01.54 0 5.53-4.1 11.9-11.6 11.9-2.3 0-4.43-.68-6.23-1.85.32.04.64.05.97.05 1.9 0 3.64-.66 5.02-1.78a4.03 4.03 0 0 1-3.76-2.85c.24.04.48.06.73.06.35 0 .7-.05 1.03-.14a4.1 4.1 0 0 1-3.22-4.05v-.05c.54.31 1.15.5 1.8.53A4.14 4.14 0 0 1 3.8 4.3a11.52 11.52 0 0 0 8.38 4.38 4.28 4.28 0 0 1-.1-.94A4.1 4.1 0 0 1 16.2 3.6a4.02 4.02 0 0 1 3 1.34 7.98 7.98 0 0 0 2.6-1.02 4.17 4.17 0 0 1-1.8 2.3A8 8 0 0 0 22.34 5a8.49 8.49 0 0 1-2.44 2.17Z"
-                    />
-                  </svg>
-                </a>
               </div>
+              <button class="copy-email" type="button" hidden>
+                Copier l’adresse email <span aria-hidden="true">⧉</span>
+              </button>
+              <p class="copy-status" role="status" aria-live="polite"></p>
             </div>
-
-            <form class="contact-card">
-              <h3>Envoyez-moi un message "Non fonctionnelle - A venir"</h3>
-              <div class="form-grid">
-                <label>
-                  <span>Prénom</span>
-                  <input type="text" placeholder="Jean" />
-                </label>
-                <label>
-                  <span>Nom</span>
-                  <input type="text" placeholder="Dupont" />
-                </label>
+            <form
+              class="contact-card"
+              id="contact-form"
+              action="https://formspree.io/f/xpprwwqr"
+              method="post"
+              aria-labelledby="contact-form-title"
+              aria-describedby="contact-form-help"
+            >
+              <h3 id="contact-form-title">Envoyez-moi un message</h3>
+              <input
+                type="hidden"
+                name="subject"
+                value="Nouveau message depuis le portfolio"
+              />
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="contact-website">Laissez ce champ vide</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  name="_gotcha"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
               </div>
-              <label>
-                <span>Email</span>
-                <input type="email" placeholder="jean.dupont@example.com" />
-              </label>
-              <label>
-                <span>Message</span>
-                <textarea
+              <div class="form-grid">
+                <label for="contact-firstname"
+                  ><span>Prénom</span
+                  ><input
+                    id="contact-firstname"
+                    name="prenom"
+                    type="text"
+                    autocomplete="given-name"
+                    placeholder="Jean"
+                    maxlength="80"
+                    required
+                /></label>
+                <label for="contact-lastname"
+                  ><span>Nom</span
+                  ><input
+                    id="contact-lastname"
+                    name="nom"
+                    type="text"
+                    autocomplete="family-name"
+                    placeholder="Dupont"
+                    maxlength="80"
+                    required
+                /></label>
+              </div>
+              <label for="contact-email"
+                ><span>Email</span
+                ><input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="jean.dupont@example.com"
+                  maxlength="254"
+                  required
+              /></label>
+              <label for="contact-message"
+                ><span>Message</span
+                ><textarea
+                  id="contact-message"
+                  name="message"
                   rows="6"
-                  placeholder="Bonjour Adrien, j'aimerais discuter d'un projet..."
+                  placeholder="Bonjour Adrien, j’aimerais discuter d’un projet…"
+                  maxlength="3000"
+                  required
                 ></textarea>
               </label>
-              <button type="submit" class="button button-primary submit-button">
-                Envoyer le message
+              <p class="form-help" id="contact-form-help">
+                Tous les champs sont obligatoires. Votre nom, votre email et
+                votre message seront transmis via
+                <a
+                  href="https://formspree.io/legal/privacy-policy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Formspree</a
+                >
+                pour que je puisse vous répondre.
+              </p>
+              <p class="form-help form-unavailable" hidden>
+                Le formulaire est momentanément indisponible. Vous pouvez me
+                joindre à colasadrienpro@gmail.com.
+              </p>
+              <button class="button button-primary submit-button" type="submit">
+                <span class="submit-label">Envoyer le message</span>
+                <span aria-hidden="true">↗</span>
               </button>
+              <p
+                class="form-status"
+                id="contact-form-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                tabindex="-1"
+              ></p>
             </form>
           </div>
         </div>
@@ -454,49 +724,58 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© 2026 Colas Adrien — Portfolio Web Developer</p>
+        <a class="brand" href="#home"
+          ><span class="brand-mark" aria-hidden="true">AC<span>.</span></span
+          ><span>© 2026 Adrien Colas</span></a
+        >
         <div class="footer-links">
-          <a href="#">Mentions légales</a>
-          <a href="#">Confidentialité</a>
-          <a href="#home">Retour en haut ↑</a>
+          <a
+            href="https://github.com/ColasAdrienPro"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub ↗</a
+          ><a
+            href="https://www.linkedin.com/in/adrien-colas-062aab406/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >LinkedIn ↗</a
+          ><a href="#home">Retour en haut ↑</a>
         </div>
       </div>
     </footer>
 
-    <script>
-      const menuToggle = document.querySelector(".menu-toggle");
-      const menu = document.querySelector(".menu");
-
-      if (menuToggle && menu) {
-        menu.id = "mobile-menu";
-
-        const closeMenu = () => {
-          menu.classList.remove("is-open");
-          menuToggle.classList.remove("is-active");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Ouvrir le menu");
-        };
-
-        menuToggle.addEventListener("click", () => {
-          const isOpen = menu.classList.toggle("is-open");
-          menuToggle.classList.toggle("is-active", isOpen);
-          menuToggle.setAttribute("aria-expanded", String(isOpen));
-          menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Fermer le menu" : "Ouvrir le menu",
-          );
-        });
-
-        menu.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", closeMenu);
-        });
-
-        window.addEventListener("resize", () => {
-          if (window.innerWidth > 760) {
-            closeMenu();
-          }
-        });
-      }
-    </script>
+    <dialog class="preview-dialog" aria-labelledby="preview-title">
+      <div class="preview-panel">
+        <div class="preview-header">
+          <div>
+            <p class="eyebrow">DÉMONSTRATION INTERACTIVE</p>
+            <h2 id="preview-title">Découvrir le projet</h2>
+          </div>
+          <button
+            class="preview-close button button-secondary button-small"
+            type="button"
+            autofocus
+          >
+            Fermer <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <p class="preview-help">
+          Pour jouer plus confortablement,
+          <a
+            class="preview-external"
+            href="demos/morpion/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >ouvrir dans un nouvel onglet ↗</a
+          >.
+        </p>
+        <iframe
+          class="preview-frame"
+          title="Démonstration du projet"
+          sandbox="allow-scripts allow-popups allow-top-navigation-by-user-activation"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    </dialog>
   </body>
 </html>
